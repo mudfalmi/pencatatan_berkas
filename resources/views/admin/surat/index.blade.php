@@ -3,7 +3,6 @@
 @section('page-title', 'Manajemen Surat & Arsip')
 
 @section('content')
-  {{-- Ringkasan singkat --}}
   <div class="row row-cols-1 row-cols-sm-2 mb-6 g-6">
     <div class="col">
       <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 shadow-sm d-flex flex-column gap-3 h-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-blue-500/15 dark:border-blue-500/30">
@@ -213,8 +212,6 @@
   </div>
 @endsection
 
-{{-- Modal konfirmasi hapus surat: dirender di level <body> agar tidak
-     terjepit stacking context .custom-container (animasi transform) --}}
 @section('modals')
   <div class="confirm-modal fixed inset-0 flex items-center justify-center p-4" id="deleteSuratModal" role="dialog"
     aria-modal="true" aria-labelledby="deleteSuratModalLabel" aria-hidden="true">

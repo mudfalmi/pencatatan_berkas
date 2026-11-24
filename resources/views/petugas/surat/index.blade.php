@@ -3,7 +3,6 @@
 @section('page-title', 'Manajemen Surat & Arsip')
 
 @section('content')
-  {{-- Rekapitulasi data (2 kartu ringkasan) --}}
   <div class="row row-cols-1 row-cols-sm-2 mb-6 g-6">
     <div class="col">
       <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 shadow-sm d-flex flex-column gap-3 h-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-blue-500/15 dark:border-blue-500/30">
@@ -63,7 +62,6 @@
           </a>
         </div>
 
-        {{-- Pencarian & filter --}}
         <div class="px-6 pb-6">
           <form method="GET" action="{{ route('petugas.surat.index') }}"
             class="bg-slate-50/80 border rounded-xl p-4 dark:bg-slate-50/80">

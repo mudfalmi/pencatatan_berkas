@@ -3,7 +3,6 @@
 @section('page-title', 'Dashboard Petugas')
 
 @section('content')
-  {{-- Banner sambutan ringkas: gradasi light indigo -> soft cyan --}}
   <div class="welcome-banner welcome-banner-sm mb-4">
     <span class="banner-blob banner-blob-1"></span>
     <span class="banner-blob banner-blob-2"></span>
@@ -19,13 +18,11 @@
       <h1 class="fs-4 fw-bold mb-1">👋 Selamat Datang, {{ auth()->user()->nama_lengkap }}!</h1>
       <p class="text-secondary mb-3">Input &amp; Kelola Surat &amp; Arsip — PD Pontren Kemenag Kabupaten Karawang.</p>
 
-      {{-- Aksi utama: di bawah deskripsi, satu baris dengan area teks (tidak menabrak ikon kanan) --}}
       <a href="{{ route('petugas.surat.create') }}" class="btn btn-primary btn-lift justify-content-center">
         + Input Surat
       </a>
     </div>
 
-    {{-- Ikon dokumen: tepi kanan banner, vertikal terpusat --}}
     <div class="banner-art-slot d-none d-md-block" style="right: 2.5rem;">
       <div class="banner-art" style="width: 7rem; height: 7rem;">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -38,9 +35,7 @@
     </div>
   </div>
 
-  {{-- 2 kartu statistik compact --}}
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6">
-    {{-- 1. Total Surat & Arsip --}}
     <div class="bg-blue-50 border border-blue-100/80 rounded-2xl p-4 sm:p-5 shadow-sm d-flex flex-column gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-blue-500/15 dark:border-blue-500/30">
       <div class="d-flex align-items-center gap-3">
         <div class="text-blue-600 dark:text-blue-300">
@@ -58,7 +53,6 @@
       </div>
     </div>
 
-    {{-- 2. Arsip Digital Terunggah --}}
     <div class="bg-emerald-50 border border-emerald-100/80 rounded-2xl p-4 sm:p-5 shadow-sm d-flex flex-column gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-emerald-500/15 dark:border-emerald-500/30">
       <div class="d-flex align-items-center gap-3">
         <div class="text-emerald-600 dark:text-emerald-300">
@@ -78,7 +72,6 @@
     </div>
   </div>
 
-  {{-- Tabel arsip surat terbaru (maks. 5 data) --}}
   <div class="card card-lg">
     <div class="card-header border-bottom-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div>

@@ -21,7 +21,6 @@
           </a>
         </div>
 
-        {{-- Pencarian & filter --}}
         <div class="px-6 pb-6">
           <form method="GET" action="{{ route('admin.users.index') }}" class="bg-slate-50/80 border rounded-xl p-4 dark:bg-slate-50/80">
             <div class="row g-3 align-items-end">
@@ -144,8 +143,6 @@
   </div>
 @endsection
 
-{{-- Modal konfirmasi hapus: dirender di level <body> agar tidak
-     terjepit stacking context .custom-container (animasi transform) --}}
 @section('modals')
   <div class="confirm-modal fixed inset-0 flex items-center justify-center p-4" id="deleteUserModal" role="dialog"
     aria-modal="true" aria-labelledby="deleteUserModalLabel" aria-hidden="true">

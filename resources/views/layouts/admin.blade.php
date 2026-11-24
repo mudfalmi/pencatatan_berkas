@@ -5,9 +5,6 @@
   @include('partials.head-meta')
   <title>@yield('page-title', 'Dashboard') - Kemenag Karawang</title>
   @include('partials.head-links')
-  {{-- Mode tampilan (terang/gelap): di-inline di <head> supaya tema
-       tersimpan langsung diterapkan tanpa kedipan (FOUC) dan tanpa
-       request script yang memblokir render --}}
   @include('partials.theme-init')
 </head>
 
@@ -45,8 +42,6 @@
     </div>
   </div>
 
-  {{-- Modal (dialog) diletakkan langsung di <body> agar tidak terjepit
-       stacking context .custom-container yang memiliki animasi transform --}}
   @yield('modals')
 
   @include('partials.scripts')

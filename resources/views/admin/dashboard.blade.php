@@ -3,7 +3,6 @@
 @section('page-title', 'Dashboard')
 
 @section('content')
-  {{-- Banner welcome ringkas: gradasi light indigo -> soft cyan --}}
   <div class="welcome-banner welcome-banner-sm mb-4">
     <span class="banner-blob banner-blob-1"></span>
     <span class="banner-blob banner-blob-2"></span>
@@ -19,13 +18,11 @@
       <h1 class="fs-4 fw-bold mb-1">👋 Selamat Datang, Admin!</h1>
       <p class="text-secondary mb-3">Kelola Surat &amp; Arsip — PD Pontren Kemenag Kabupaten Karawang.</p>
 
-      {{-- Aksi utama: di bawah deskripsi, satu baris dengan area teks (tidak menabrak ikon kanan) --}}
       <a href="{{ route('admin.surat.create') }}" class="inline-flex items-center justify-center btn btn-primary btn-lift">
        + Input Surat
       </a>
     </div>
 
-    {{-- Ikon tameng: tepi kanan banner, vertikal terpusat --}}
     <div class="banner-art-slot d-none d-md-block" style="right: 2.5rem;">
       <div class="banner-art" style="width: 7rem; height: 7rem;">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -38,9 +35,7 @@
     </div>
   </div>
 
-  {{-- 3 kartu statistik utama --}}
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6">
-    {{-- 1. Total Surat & Arsip --}}
     <div class="bg-blue-50 border border-blue-100/80 rounded-2xl p-4 sm:p-5 shadow-sm d-flex flex-column gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-blue-500/15 dark:border-blue-500/30">
       <div class="d-flex align-items-center gap-3">
         <div class="text-blue-600 dark:text-blue-300">
@@ -58,7 +53,6 @@
       </div>
     </div>
 
-    {{-- 2. Belum Berarsip --}}
     <div class="bg-amber-50 border border-amber-100/80 rounded-2xl p-4 sm:p-5 shadow-sm d-flex flex-column gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-amber-500/15 dark:border-amber-500/30">
       <div class="d-flex align-items-center gap-3">
         <div class="text-amber-600 dark:text-amber-300">
@@ -77,7 +71,6 @@
       </div>
     </div>
 
-    {{-- 3. Total Pengguna --}}
     <div class="bg-indigo-50 border border-indigo-100/80 rounded-2xl p-4 sm:p-5 shadow-sm d-flex flex-column gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-indigo-500/15 dark:border-indigo-500/30">
       <div class="d-flex align-items-center gap-3">
         <div class="text-indigo-600 dark:text-indigo-300">
@@ -101,7 +94,6 @@
     </div>
   </div>
 
-  {{-- Ringkasan akun pengguna (maks. 5 data terbaru, tanpa kolom aksi) --}}
   <div class="card card-lg mb-6">
     <div class="card-header border-bottom-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div>
@@ -157,7 +149,6 @@
     </div>
   </div>
 
-  {{-- Tabel arsip surat terbaru --}}
   <div class="card card-lg">
     <div class="card-header border-bottom-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div>

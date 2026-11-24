@@ -3,7 +3,6 @@
 @section('page-title', 'Tambah Pengguna Baru')
 
 @section('content')
-  {{-- ================= Header halaman ================= --}}
   <div class="d-flex align-items-center gap-3 mb-6">
     <a href="{{ route('admin.users.index') }}"
       class="btn bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl px-4 py-2 text-sm font-medium shadow-sm d-inline-flex align-items-center gap-2 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700">
@@ -20,11 +19,9 @@
     </div>
   </div>
 
-  {{-- ================= Kartu form utama ================= --}}
   <div class="mx-auto" style="max-width: 56rem;">
     <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-6 md:p-8 dark:bg-slate-800 dark:border-slate-700">
 
-        {{-- Section header --}}
         <div class="d-flex align-items-center gap-3 mb-6">
           <div class="bg-blue-50 text-blue-600 p-3 rounded-xl d-inline-flex align-items-center justify-content-center dark:bg-blue-500/15 dark:text-blue-300">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -54,7 +51,6 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-            {{-- Nama Lengkap --}}
             <div class="form-field">
               <label for="nama_lengkap" class="form-label fw-semibold text-slate-700 text-sm mb-2">Nama Lengkap
                 <span class="text-danger">*</span></label>
@@ -75,7 +71,6 @@
               </div>
             </div>
 
-            {{-- Username --}}
             <div class="form-field">
               <label for="username" class="form-label fw-semibold text-slate-700 text-sm mb-2">Username
                 <span class="text-danger">*</span></label>
@@ -96,7 +91,6 @@
               </div>
             </div>
 
-            {{-- Password --}}
             <div class="form-field">
               <label for="password" class="form-label fw-semibold text-slate-700 text-sm mb-2">Password
                 <span class="text-danger">*</span></label>
@@ -134,8 +128,7 @@
               </div>
             </div>
 
-            {{-- Konfirmasi Password --}}
-            <div class="form-field">
+]            <div class="form-field">
               <label for="password_confirmation" class="form-label fw-semibold text-slate-700 text-sm mb-2">Konfirmasi
                 Password <span class="text-danger">*</span></label>
               <div class="form-field__control">
@@ -169,7 +162,6 @@
               </div>
             </div>
 
-            {{-- Hak Akses --}}
             <div class="form-field">
               <label for="hak_akses" class="form-label fw-semibold text-slate-700 text-sm mb-2">Hak Akses
                 <span class="text-danger">*</span></label>
@@ -200,7 +192,6 @@
               </div>
             </div>
 
-            {{-- Status Akun --}}
             <div class="form-field">
               <label for="status" class="form-label fw-semibold text-slate-700 text-sm mb-2">Status Akun
                 <span class="text-danger">*</span></label>
@@ -232,8 +223,7 @@
 
           </div>
 
-          {{-- ================= Tombol aksi ================= --}}
-          <div class="d-flex align-items-center justify-content-end gap-3 mt-6 pt-6 border-top border-slate-100 dark:border-slate-700">
+]          <div class="d-flex align-items-center justify-content-end gap-3 mt-6 pt-6 border-top border-slate-100 dark:border-slate-700">
             <a href="{{ route('admin.users.index') }}"
               class="btn btn-white rounded-xl px-4 py-2.5 text-sm font-medium d-inline-flex align-items-center gap-2 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">
               Batal

@@ -3,7 +3,6 @@
 @section('page-title', 'Ubah Data Surat')
 
 @section('content')
-  {{-- ================= Header halaman ================= --}}
   <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3 mb-6">
     <a href="{{ route('admin.surat.index') }}"
       class="btn bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl px-4 py-2 text-sm font-medium shadow-sm d-inline-flex align-items-center gap-2 shrink-0 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700">
@@ -21,12 +20,10 @@
   </div>
 
   <div class="row g-6">
-    {{-- ================= Form surat ================= --}}
     <div class="col-12">
       <div class="mx-auto bg-white border border-slate-100 rounded-2xl shadow-sm p-6 md:p-8 dark:bg-slate-800 dark:border-slate-700"
         style="max-width: 56rem;">
 
-        {{-- Section header --}}
         <div class="d-flex align-items-center gap-3 mb-6">
           <div class="bg-amber-50 text-amber-600 p-3 rounded-xl d-inline-flex align-items-center justify-content-center dark:bg-amber-50 dark:text-amber-600">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -155,7 +152,6 @@
               @enderror
             </div>
 
-            {{-- Perihal --}}
             <div class="form-field" style="grid-column: 1 / -1;">
               <label for="perihal" class="form-label fw-semibold text-slate-700 text-sm mb-2">Perihal
                 <span class="text-danger">*</span></label>
@@ -176,7 +172,6 @@
               @enderror
             </div>
 
-            {{-- Penerima / Lembaga --}}
             <div class="form-field">
               <label for="nama_penerima_lembaga" class="form-label fw-semibold text-slate-700 text-sm mb-2">Penerima /
                 Lembaga <span class="text-danger">*</span></label>
@@ -197,7 +192,6 @@
               @enderror
             </div>
 
-            {{-- Catatan Penerimaan / TTD Ekspedisi --}}
             <div class="form-field">
               <label for="bukti_penerimaan" class="form-label fw-semibold text-slate-700 text-sm mb-2">Catatan Penerimaan /
                 TTD Ekspedisi</label>
@@ -221,7 +215,6 @@
               @enderror
             </div>
 
-            {{-- Arsip Digital Saat Ini --}}
             @if ($surat->hasDokumen())
               <div class="form-field" style="grid-column: 1 / -1;">
                 <label class="form-label fw-semibold text-slate-700 text-sm mb-2">Arsip Digital Saat Ini</label>
@@ -254,7 +247,6 @@
               </div>
             @endif
 
-            {{-- Ganti / Unggah Arsip Digital --}}
             <div class="form-field" style="grid-column: 1 / -1;">
               <label for="file_dokumen" class="form-label fw-semibold text-slate-700 text-sm mb-2">
                 {{ $surat->hasDokumen() ? 'Ganti Arsip Digital' : 'Unggah Arsip Digital (Scan Surat)' }}
@@ -281,7 +273,6 @@
 
           </div>
 
-          {{-- ================= Tombol aksi ================= --}}
           <div class="d-flex align-items-center justify-content-end gap-3 mt-6 pt-6 border-top border-slate-100 dark:border-slate-700">
             <a href="{{ route('admin.surat.index') }}"
               class="btn btn-white rounded-xl px-4 py-2.5 text-sm font-medium d-inline-flex align-items-center gap-2 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200">

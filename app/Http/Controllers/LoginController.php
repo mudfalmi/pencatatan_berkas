@@ -10,17 +10,10 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    /**
-     * Tampilkan halaman login.
-     */
     public function create(): View
     {
         return view('auth.login');
     }
-
-    /**
-     * Proses login berbasis username & password.
-     */
     public function store(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
@@ -36,15 +29,11 @@ class LoginController extends Controller
         try {
             $berhasil = Auth::attempt($credentials, $remember);
         } catch (\RuntimeException $e) {
-            // Hash tersimpan tidak valid (mis. password plaintext lama di database)
             $berhasil = false;
         }
 
         if (! $berhasil) {
-            // Kredensial salah -> kembali ke halaman login dengan pesan error.
-            // Redirect eksplisit (bukan melempar ValidationException) supaya
-            // user selalu mendarat di /login, tidak di halaman lain.
-            return redirect()->route('login')
+           return redirect()->route('login')
                 ->withErrors(['username' => 'Username atau password salah.'])
                 ->withInput($request->only('username'));
         }
@@ -63,8 +52,7 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        // Berhasil login -> ke dashboard sesuai hak akses (atau halaman
-        // tujuan semula bila user sebelumnya diarahkan ke halaman tertaut).
+  
         return redirect()->intended(
             $user->hak_akses === User::HAK_AKSES_PETUGAS
                 ? route('petugas.dashboard')
@@ -72,9 +60,7 @@ class LoginController extends Controller
         );
     }
 
-    /**
-     * Proses logout.
-     */
+   
     public function destroy(Request $request): RedirectResponse
     {
         Auth::logout();

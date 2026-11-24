@@ -5,9 +5,6 @@
   @include('partials.head-meta')
   <title>Login - Kemenag Karawang</title>
   @include('partials.head-links')
-  {{-- Mode tampilan (terang/gelap): di-inline di <head> supaya tema
-       tersimpan langsung diterapkan tanpa kedipan (FOUC) dan tanpa
-       request script yang memblokir render --}}
   @include('partials.theme-init')
   <style>
     body {
@@ -52,7 +49,6 @@
 
 <body class="login-page">
   <div class="login-card">
-    {{-- ================= Header ================= --}}
     <div class="text-center mb-6">
       <img src="{{ asset('images/logo-kemenag.png') }}" alt="Logo Kemenag" class="w-16 h-16 mx-auto mb-3 object-contain" />
       <h4 class="mb-1 fw-bold">Selamat Datang</h4>
@@ -68,15 +64,9 @@
       </div>
     @endif
 
-    {{-- ================= Form login =================
-         Form submit standar (non-AJAX): @csrf + method POST + action ke
-         route('login'). Tombol "Masuk" dinonaktifkan HANYA lewat event
-         "submit" (setelah validasi browser lolos) tanpa preventDefault(),
-         sehingga form tetap terkirim normal ke server. --}}
     <form method="POST" action="{{ route('login') }}" id="loginForm" class="space-y-4">
       @csrf
 
-      {{-- Username --}}
       <div class="form-field">
         <label for="username" class="form-label fw-semibold text-slate-700 text-sm mb-2 dark:text-slate-200">Username</label>
         <div class="form-field__control">
@@ -96,7 +86,6 @@
         @enderror
       </div>
 
-      {{-- Password --}}
       <div class="form-field">
         <label for="password" class="form-label fw-semibold text-slate-700 text-sm mb-2 dark:text-slate-200">Password</label>
         <div class="form-field__control">
@@ -133,7 +122,6 @@
         @enderror
       </div>
 
-      {{-- Tombol masuk --}}
       <button type="submit" data-submit-button
         class="btn btn-primary w-100 rounded-xl font-medium py-2.5 d-inline-flex align-items-center justify-content-center gap-2 hover:bg-blue-700 transition shadow-md shadow-blue-500/20">
         <span data-submit-label>Masuk</span>
@@ -149,9 +137,7 @@
     (function () {
       'use strict';
 
-      /* Tampilkan / sembunyikan password ---------------------------------
-       * Mengubah type input antara "password" dan "text" serta mengganti
-       * ikon mata (eye <-> eye-off) sesuai status terbaru. */
+
       document.querySelectorAll('[data-password-toggle]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var input = document.getElementById(btn.getAttribute('data-password-toggle'));
@@ -177,10 +163,7 @@
         });
       });
 
-      /* Status tombol saat form dikirim --------------------------------
-       * Event "submit" baru terjadi setelah validasi browser lolos,
-       * sehingga form tetap terkirim normal ke server. Tidak ada
-       * preventDefault() di sini (tidak memakai AJAX/fetch). */
+      
       var loginForm = document.getElementById('loginForm');
       var submitButton = document.querySelector('[data-submit-button]');
       var submitLabel = submitButton ? submitButton.querySelector('[data-submit-label]') : null;
@@ -198,10 +181,7 @@
 
       if (loginForm && submitButton) {
         loginForm.addEventListener('submit', function () {
-          /* Timeout 0ms: dijalankan setelah browser memproses aksi default
-             dari event submit (form dikirim ke server). Dengan begitu
-             tombol dinonaktifkan tanpa mengganggu navigasi, dan tidak ada
-             preventDefault() -> form tetap submit normal (non-AJAX). */
+         
           window.setTimeout(function () {
             submitButton.disabled = true;
             submitButton.classList.add('disabled');
@@ -211,9 +191,6 @@
           }, 0);
         });
       }
-
-      /* Halaman dimuat ulang dari cache browser (bfcache) -> kembalikan
-         tombol ke kondisi normal supaya tidak terjebak di "Memproses...". */
       window.addEventListener('pageshow', function (event) {
         if (event.persisted) {
           resetSubmitButton();
@@ -222,5 +199,4 @@
     })();
   </script>
 </body>
-
 </html>

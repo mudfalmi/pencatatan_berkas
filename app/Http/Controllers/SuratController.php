@@ -12,19 +12,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SuratController extends Controller
 {
-    /**
-     * Maksimal ukuran arsip digital yang boleh diunggah (10 MB).
-     */
     private const MAX_UPLOAD_KB = 10240;
-
-    /**
-     * Extension arsip digital yang diperbolehkan.
-     */
     private const EKSTENSI_DOKUMEN = 'pdf,jpg,jpeg,png,webp,doc,docx,xls,xlsx';
-
-    /**
-     * Daftar surat masuk & arsip digital.
-     */
     public function index(Request $request): View
     {
         $surats = Surat::query()
@@ -54,25 +43,16 @@ class SuratController extends Controller
             'jenisSurat' => Surat::jenisSuratOptions(),
         ]);
     }
-
-    /**
-     * Form tambah surat baru.
-     */
     public function create(): View
     {
         return view('admin.surat.create', [
             'jenisSurat' => Surat::jenisSuratOptions(),
         ]);
     }
-
-    /**
-     * Simpan surat baru beserta arsip digitalnya.
-     */
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate($this->rules(), $this->pesanValidasi());
 
-        // Simpan arsip digital ke folder private storage/app/surat
         if ($request->hasFile('file_dokumen')) {
             $file = $request->file('file_dokumen');
 
@@ -86,10 +66,6 @@ class SuratController extends Controller
             ->route('admin.surat.index')
             ->with('success', "Surat \"{$data['nomor_surat']}\" berhasil ditambahkan.");
     }
-
-    /**
-     * Form edit surat.
-     */
     public function edit(Surat $surat): View
     {
         return view('admin.surat.edit', [
@@ -97,16 +73,10 @@ class SuratController extends Controller
             'jenisSurat' => Surat::jenisSuratOptions(),
         ]);
     }
-
-    /**
-     * Perbarui data surat (termasuk mengganti arsip digital).
-     */
     public function update(Request $request, Surat $surat): RedirectResponse
     {
         $data = $request->validate($this->rules($surat), $this->pesanValidasi());
 
-        // Hapus arsip lama bila pengguna mencentang "hapus arsip" atau
-        // menggantinya dengan berkas baru.
         if ($request->boolean('hapus_dokumen') && $surat->file_dokumen) {
             Storage::disk('local')->delete($surat->file_dokumen);
 
@@ -126,8 +96,6 @@ class SuratController extends Controller
         }
 
         unset($data['hapus_dokumen']);
-
-        // Canvas dikosongkan / tidak tersentuh -> pertahankan tanda tangan lama.
         if (empty($data['tanda_tangan'])) {
             unset($data['tanda_tangan']);
         }
@@ -138,10 +106,6 @@ class SuratController extends Controller
             ->route('admin.surat.index')
             ->with('success', "Surat \"{$surat->nomor_surat}\" berhasil diperbarui.");
     }
-
-    /**
-     * Hapus surat beserta arsip digitalnya.
-     */
     public function destroy(Surat $surat): RedirectResponse
     {
         $nomorSurat = $surat->nomor_surat;
@@ -157,9 +121,6 @@ class SuratController extends Controller
             ->with('success', "Surat \"{$nomorSurat}\" beserta arsip digitalnya berhasil dihapus.");
     }
 
-    /**
-     * Lihat arsip digital langsung di browser.
-     */
     public function file(Surat $surat): StreamedResponse
     {
         abort_if(! $surat->file_dokumen, 404);
@@ -173,9 +134,6 @@ class SuratController extends Controller
         );
     }
 
-    /**
-     * Unduh arsip digital.
-     */
     public function download(Surat $surat): StreamedResponse
     {
         abort_if(! $surat->file_dokumen, 404);
@@ -188,9 +146,6 @@ class SuratController extends Controller
         );
     }
 
-    /**
-     * Aturan validasi (bersama untuk store & update).
-     */
     private function rules(?Surat $surat = null): array
     {
         return [
@@ -205,7 +160,6 @@ class SuratController extends Controller
             'bukti_penerimaan' => ['nullable', 'string', 'max:255'],
             'tanda_tangan' => [
                 'nullable', 'string',
-                // Data URI PNG base64 hasil canvas tanda tangan digital.
                 'regex:#^data:image/png;base64,[A-Za-z0-9+/=]+$#',
             ],
             'jenis_surat' => ['required', Rule::in(array_keys(Surat::jenisSuratOptions()))],
@@ -214,9 +168,6 @@ class SuratController extends Controller
         ];
     }
 
-    /**
-     * Pesan validasi dalam bahasa Indonesia.
-     */
     private function pesanValidasi(): array
     {
         return [
@@ -236,9 +187,6 @@ class SuratController extends Controller
         ];
     }
 
-    /**
-     * Content-Type berdasarkan ekstensi file.
-     */
     private function contentType(string $ekstensi): string
     {
         return match ($ekstensi) {

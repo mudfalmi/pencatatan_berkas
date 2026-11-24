@@ -3,7 +3,6 @@
 @section('page-title', 'Tambah Surat')
 
 @section('content')
-  {{-- ================= Header halaman (sejajar horizontal) ================= --}}
   <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3 mb-6">
     <a href="{{ route('petugas.surat.index') }}"
       class="btn bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl px-4 py-2 text-sm font-medium shadow-sm d-inline-flex align-items-center gap-2 shrink-0 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700">
@@ -20,11 +19,9 @@
     </div>
   </div>
 
-  {{-- ================= Form surat ================= --}}
   <div class="mx-auto mt-6 w-full" style="max-width: 56rem;">
     <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-4 sm:p-6 md:p-8 dark:bg-slate-800 dark:border-slate-700">
 
-      {{-- Section header --}}
       <div class="d-flex align-items-start align-items-sm-center gap-3 mb-6">
         <div class="bg-blue-50 text-blue-600 p-3 rounded-xl d-inline-flex align-items-center justify-content-center dark:bg-blue-500/15 dark:text-blue-300">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -49,7 +46,6 @@
         </div>
       @endif
 
-      {{-- Form bersama Admin & Petugas (struktur, desain, & field identik) --}}
       @include('partials.surat-form', [
           'action' => route('petugas.surat.store'),
           'cancelUrl' => route('petugas.surat.index'),
